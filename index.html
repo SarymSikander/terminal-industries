@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Industries — Yard Operating System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ==============================
+    NAV
+  ============================== -->
+  <nav class="nav" id="nav">
+  <div class="nav__inner">
+  
+  <!-- Independent Logo & Text Group -->
+  <div class="nav__logo-group">
+    <a href="/" class="nav__logo-icon-link" aria-label="Terminal Home">
+      <svg class="nav__logo-svg" viewBox="0 0 48 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.16512 0C8.26239 0 7.39524 0.369725 6.75488 1.02245L1.00056 6.92436C0.360201 7.58165 0 8.47629 0 9.40289V48.0871C0 48.5892 0.400223 49 0.889385 49H34.3481C35.2508 49 36.1179 48.6303 36.7583 47.973L46.7416 37.7211C47.382 37.0684 47.7422 36.1737 47.7422 35.2471V0.912902C47.7422 0.410806 47.342 0 46.8528 0H9.16512ZM40.9206 16.0123C40.9206 16.8339 40.2714 17.5003 39.4709 17.5003H22.1324C21.3586 17.5003 20.6604 18.1531 20.6827 18.9473C20.696 19.2942 20.8339 19.6137 21.0518 19.8556C21.074 19.8784 21.0918 19.9013 21.1185 19.9241L28.5626 27.5696C28.8339 27.8481 28.9895 28.2269 28.9895 28.6195V40.5191C28.9895 41.3408 28.3403 42.0072 27.5398 42.0072H20.2068C19.4064 42.0072 18.7571 41.3408 18.7571 40.5191V18.9929C18.7571 18.1713 18.1079 17.5049 17.3074 17.5049H8.27128C7.47084 17.5049 6.82159 16.0169V8.48999C6.82159 7.66838 7.47084 7.00196 8.27128 7.00196H18.1568C18.5437 7.00196 18.9128 7.15715 19.184 7.44015L26.6149 15.0674C26.6415 15.0994 26.6771 15.1359 26.7082 15.1633C26.9306 15.3733 27.2241 15.5056 27.5487 15.5285C28.3403 15.5741 28.9895 14.8529 28.9895 14.0404V8.49455C28.9895 7.67294 29.6388 7.00652 30.4392 7.00652H39.4754C40.2758 7.00652 40.9251 7.67294 40.9251 8.49455V16.0214L40.9206 16.0123Z" fill="currentColor"></path>
+      </svg>
+    </a>
+    <a href="/" class="nav__logo-text-link">Terminal</a>
+  </div>
+
+  <ul class="nav__links">
+    <li><a href="#" class="nav__link">System <span class="nav__arrow">▾</span></a></li>
+    <li><a href="#" class="nav__link">Markets <span class="nav__arrow">▾</span></a></li>
+    <li><a href="#" class="nav__link">Featured <span class="nav__arrow">▾</span></a></li>
+    <li><a href="#" class="nav__link">Resources <span class="nav__arrow">▾</span></a></li>
+    <li><a href="#" class="nav__link">About <span class="nav__arrow">▾</span></a></li>
+  </ul>
+
+  <div class="nav__ctas">
+    <button class="nav__phone-btn" aria-label="Call us">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+      </svg>
+    </button>
+    <a href="#contact" class="btn btn--outline btn--nav">DEMO</a>
+    <a href="#contact" class="btn btn--lime btn--nav">CONTACT</a>
+  </div>
+
+  <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  </div>
+
+  <div class="nav__mobile" id="mobileMenu">
+  <ul class="nav__mobile-links">
+    <li><a href="#">System</a></li>
+    <li><a href="#">Markets</a></li>
+    <li><a href="#">Featured</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav__mobile-ctas">
+    <a href="#contact" class="btn btn--outline">DEMO</a>
+    <a href="#contact" class="btn btn--lime">CONTACT</a>
+  </div>
+  </div>
+  </nav>
+
+  <!-- ==============================
+       HERO — canvas frame sequence
+  ============================== -->
+  <section class="hero" id="hero">
+    <div class="hero__sticky" id="heroSticky">
+      <canvas id="heroCanvas"></canvas>
+      <p class="hero__scroll-label">SCROLL TO EXPLORE</p>
+    </div>
+  </section>
+
+
+  <!-- ==============================
+       POWERING THE YARDS SECTION
+  ============================== -->
+
+<section class="powering-yards" id="powering-yards">
+<!-- Top Heading -->
+<div class="powering-yards__header">
+ <h2 class="powering-yards__headline">
+   Powering the yards behind<br />the brands you know
+ </h2>
+</div>
+
+<!-- Lower Grid (12 Columns, 3 Rows) -->
+<div class="powering-yards__grid">
+ 
+ <!-- ==================== ROW 1 ==================== -->
+ <div class="powering-yards__cell powering-yards__cell--tick-both"></div>
+ 
+ <!-- Row 1 Logos (Stagger indices 1 to 10) -->
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 1">
+     <img src="https://a.storyblok.com/f/337048/1280x395/5d869ff961/dsv-b-w.svg" alt="DSV Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 2">
+     <img src="https://a.storyblok.com/f/337048/200x100/f44f92c295/bimbo.svg" alt="Bimbo Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 3">
+     <img src="https://a.storyblok.com/f/337048/160x120/90aa0c203e/goodyear2.svg" alt="Goodyear Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 4">
+     <img src="https://a.storyblok.com/f/337048/160x80/22de92909e/ocean-spray-2.svg" alt="Ocean Spray Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 5">
+     <img src="https://a.storyblok.com/f/337048/2500x702/f030eafaea/culligan-water.svg" alt="Culligan Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 6">
+     <img src="https://a.storyblok.com/f/337048/161x62/44ea74f049/nfi.svg" alt="NFI Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 7">
+     <img src="https://a.storyblok.com/f/337048/176x49/27affef2ea/ryder-green.svg" alt="Ryder Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 8">
+     <img src="https://a.storyblok.com/f/337048/2500x2500/6c9f6434ea/hp.svg" alt="HP Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 9">
+     <img src="https://a.storyblok.com/f/337048/1280x319/621d5efa86/tjx-b-w.svg" alt="TJ Maxx Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-both">
+   <div class="powering-yards__brand-card" style="--i: 10">
+     <img src="https://a.storyblok.com/f/337048/249x47/15a7349d4e/prologis.svg" alt="Prologis Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell"></div>
+
+
+ <!-- ==================== ROW 2 ==================== -->
+ <div class="powering-yards__cell powering-yards__cell--tick-bottom"></div>
+ 
+ <!-- Row 2 Logos (Stagger indices 11 to 20, starting right after Row 1) -->
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 11">
+     <img src="https://a.storyblok.com/f/337048/900x500/fe6a1384ae/vince-logo-vector.png" alt="Vince Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 12">
+     <img src="https://a.storyblok.com/f/337048/1366x768/f672774b7b/untitled-design-2.svg" alt="Stanley Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 13">
+     <img src="https://a.storyblok.com/f/337048/1366x768/3b2ae6c538/rac-b-w-website.svg" alt="RAC Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 14">
+     <img src="https://a.storyblok.com/f/337048/1366x768/802a86b588/marc-jacobs2.svg" alt="Marc Jacobs Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 15">
+     <img src="https://a.storyblok.com/f/337048/1280x302/92b80c4809/pods-b-w-1.svg" alt="PODS Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 16">
+     <img src="https://a.storyblok.com/f/337048/1280x142/4da4eb329e/foxconn-b-w.svg" alt="Foxconn Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 17">
+     <img src="https://a.storyblok.com/f/337048/200x100/3cd9d313bd/nine-west-b-w-200-x-100-px-1.svg" alt="Nine West Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 18">
+     <img src="https://a.storyblok.com/f/337048/3840x1181/df7256d5e0/kirkland-b-w.svg" alt="Kirkland Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 19">
+     <img src="https://a.storyblok.com/f/337048/869x147/26858fd378/db-schenker-2.svg" alt="DB Schenker Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell powering-yards__cell--logo powering-yards__cell--tick-bottom">
+   <div class="powering-yards__brand-card" style="--i: 20">
+     <img src="https://a.storyblok.com/f/337048/225x225/fc77667383/kasper-logo.png" alt="Kasper Logo" class="powering-yards__brand-img" />
+   </div>
+ </div>
+ 
+ <div class="powering-yards__cell"></div>
+
+
+ <!-- ==================== ROW 3 ==================== -->
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+ <div class="powering-yards__cell"></div>
+</div>
+</section>
+
+  <!-- ==============================
+       IMAGINE THE YARD
+  ============================== -->
+  
+  <section class="imagine-yard" id="imagine-yard">
+    <div class="imagine-yard__content">
+      <h2 class="imagine-yard__headline">
+        Imagine the yard as an intelligent bridge seamlessly connecting highway to warehouse.
+      </h2>
+    </div>
+  </section>
+
+  <section class="imagine" id="imagine">
+    <div class="imagine__sticky">
+
+      <!-- LEFT SIDE: scrolling text -->
+      <div class="imagine__left">
+        <div class="imagine__text-track" id="imagineTrack">
+          <div class="imagine__item" data-index="0">Autonomous, agentic AI-driven workflows from gate to dock</div>
+          <div class="imagine__item" data-index="1">Single pane of glass visibility of all yard operations</div>
+          <div class="imagine__item" data-index="2">Managed by a unified platform with AI computer vision</div>
+          <div class="imagine__item" data-index="3">Highly configurable to all yards in your network</div>
+          <div class="imagine__item" data-index="4">Unlocked value of your existing WMS/TMS</div>
+          <div class="imagine__item" data-index="5">Digitally transformed, data rich, and predictive</div>
+        </div>
+        <div class="imagine__counter-line">
+          <div class="imagine__counter-bar"></div>
+          <span class="imagine__counter-num" id="imagineCounter">01</span>
+        </div>
+      </div>
+ 
+      <!-- RIGHT SIDE: video panel -->
+      <div class="imagine__video-shell">
+        <div class="imagine__video-frame">
+          <video class="imagine__video imagine__video--active" id="iv0" autoplay muted loop playsinline preload="auto">
+            <source src="https://a.storyblok.com/f/337048/x/f0f51ea10f/vid_3-1_prerender_1.mp4" type="video/mp4">
+          </video>
+          <video class="imagine__video" id="iv1" muted loop playsinline preload="auto">
+            <source src="https://a.storyblok.com/f/337048/x/5c039660e1/vid_3-3_prerender_1.mp4" type="video/mp4">
+          </video>
+          <video class="imagine__video" id="iv2" muted loop playsinline preload="auto">
+            <source src="https://a.storyblok.com/f/337048/x/daeedd63c8/vid_3-5_prerender_1.mp4" type="video/mp4">
+          </video>
+          <video class="imagine__video" id="iv3" muted loop playsinline preload="auto">
+            <source src="https://a.storyblok.com/f/337048/x/5d1992bef6/vid_3-2_prerender_1.mp4" type="video/mp4">
+          </video>
+          <video class="imagine__video" id="iv4" muted loop playsinline preload="auto">
+            <source src="https://a.storyblok.com/f/337048/x/cbcaf12722/hp-where-4.mp4" type="video/mp4">
+          </video>
+          <video class="imagine__video" id="iv5" muted loop playsinline preload="auto">
+            <source src="https://a.storyblok.com/f/337048/x/408e8d26ba/vid_5-4_prerender_1.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==============================
+    YARD OPERATING SYSTEM (HTML Update)
+  ============================== -->
+  <section class="yos" id="yos">
+    <div class="yos__sticky" id="yosSticky">
+    <!-- Inserted Canvas element as the first child -->
+    <canvas class="yos__canvas" id="yosCanvas"></canvas>
+
+    <p class="yos__eyebrow">That's the</p>
+    <div class="yos__text-wrap" id="yosTextWrap">
+    <span class="yos__letter" id="yosY">Y</span>
+    <span class="yos__suffix" id="yosSuffix1">ard</span>
+    <span class="yos__gap" id="yosGap1"></span>
+    <span class="yos__letter" id="yosO">O</span>
+    <span class="yos__suffix" id="yosSuffix2">perating</span>
+    <span class="yos__gap" id="yosGap2"></span>
+    <span class="yos__letter" id="yosS">S</span>
+    <span class="yos__suffix" id="yosSuffix3">ystem.</span>
+    <sup class="yos__tm" id="yosTM">™</sup>
+    </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       THREE BENEFITS (Scroll-pinned)
+  ============================== -->
+  <section class="benefits" id="benefits">
+    <div class="benefits__sticky" id="benefitsSticky">
+
+      <!-- Video area: top 80vh -->
+      <div class="benefits__video-area">
+        <div class="benefits__progress-wrap">
+          <div class="benefits__counter" id="benefitsCounter">01</div>
+          <div class="benefits__progress-track">
+            <div class="benefits__progress-fill" id="benefitsProgressFill"></div>
+          </div>
+        </div>
+        <video class="benefits__video benefits__video--active" data-benefit-video="0" src="https://a.storyblok.com/f/337048/x/85fd9d83d7/vid_4-1_wide_prerender_1.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <video class="benefits__video" data-benefit-video="1" src="https://a.storyblok.com/f/337048/x/b29a0119a7/vid_4-2_wide_prerender_1.mp4" muted loop playsinline preload="auto"></video>
+        <video class="benefits__video" data-benefit-video="2" src="https://a.storyblok.com/f/337048/x/0f153ebd58/vid_4-3_wide_v02_1.mp4" muted loop playsinline preload="auto"></video>
+      </div>
+
+      <!-- Text area: bottom 20vh -->
+      <div class="benefits__text-area">
+
+        <div class="benefits__panel benefits__panel--active" data-panel="0">
+          <div class="benefits__panel-left">
+            <span class="benefits__pretitle">Benefit 01</span>
+            <h3 class="benefits__headline">A single <strong>solution</strong> for maximum, automated <strong><u>throughput</u></strong></h3>
+          </div>
+          <div class="benefits__panel-right">
+            <p class="benefits__body">Deep integrations anticipate incoming loads, enabling our AI computer vision technology to automate gate check-ins and all critical yard operations: from assigning locations and maintaining real-time visibility to coordinating spotters for efficient load movement. It then closes the loop by validating assets before exit, providing comprehensive performance supervision across your entire yard network.</p>
+          </div>
+        </div>
+
+        <div class="benefits__panel" data-panel="1">
+          <div class="benefits__panel-left">
+            <span class="benefits__pretitle">Benefit 02</span>
+            <h3 class="benefits__headline"><u><strong>Easy</strong></u>, scalable <strong>operation</strong></h3>
+          </div>
+          <div class="benefits__panel-right">
+            <p class="benefits__body">Terminal was designed from the ground up for disruption-free operations. Easy to deploy and support, the system has a low IT lift with no 3rd party devices to support, and a modern UI/UX that's super-easy for operators to use from day one. Configurable to your yard, Terminal YOS integrates seamlessly with most TMS and WMS systems.</p>
+          </div>
+        </div>
+
+        <div class="benefits__panel" data-panel="2">
+          <div class="benefits__panel-left">
+            <span class="benefits__pretitle">Benefit 03</span>
+            <h3 class="benefits__headline"><strong>Rapid</strong>, <strong>repeatable</strong> <u><strong>ROI</strong></u></h3>
+          </div>
+          <div class="benefits__panel-right">
+            <p class="benefits__body">We know that yard operations run on lean budgets, which is why we price our all-inclusive solution as a service with terms that won't bust the bank. Ready to deploy right away, and rapid to scale over time.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+      3 BENEFIT SECTION
+    ============================== -->
+    <section class="benefit-built">
+    <!-- Top Split Row -->
+    <div class="benefit-built__top">
+    
+      <div class="benefit-built__left">
+        <p class="benefit-built__eyebrow">Benefit 03</p>
+        <h3 class="benefit-built__title">Rapid, repeatable<br /><span class="benefit-built__underline">ROI</span></h3>
+      </div>
+
+    <div class="benefit-built__right">
+      <p class="benefit-built__desc">
+        We know that yard operations run on lean budgets, which is why we price our all-inclusive solution as a service with terms that won’t bust the bank. Ready to deploy right away, and rapid to scale over time.
+      </p>
+    </div>
+    </div>
+
+    <!-- ==============================
+    BUILT SECTION
+  ============================== -->
+
+    <!-- Vertically Centered Main Row -->
+    <div class="benefit-built__center">
+    <p class="benefit-built__center-eyebrow">Built by the Industry</p>
+    <h2 class="benefit-built__center-headline">Built by logistics leaders who want a new industry standard in the yard</h2>
+    </div>
+    </section>
+
+    <!-- ==============================
+        GRID LOGOS SECTION (7-Column Layout)
+    ============================== -->
+    <section class="grid-logos">
+      <!-- Row 1: 7 Empty Grid Cells (Top Spacing) -->
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      
+      <!-- Row 2: 7 Middle Cells (Left Spacer, 5 Logos, Right Spacer) -->
+      <!-- Col 1: Far-left empty spacer with line intersection ticks -->
+      <div class="grid-logos__cell grid-logos__cell--logo grid-logos__cell--tick"></div>
+      
+      <!-- Col 2: 8VC -->
+      <div class="grid-logos__cell grid-logos__cell--logo grid-logos__cell--tick">
+        <div class="grid-logo-card">
+          <img src="https://a.storyblok.com/f/337048/114x45/04e08dca33/8vc.svg" alt="8VC Logo" class="grid-logo-img" />
+        </div>
+      </div>
+      
+      <!-- Col 3: Ryder -->
+      <div class="grid-logos__cell grid-logos__cell--logo grid-logos__cell--tick">
+        <div class="grid-logo-card">
+          <img src="https://a.storyblok.com/f/337048/176x49/27affef2ea/ryder-green.svg" alt="Ryder Logo" class="grid-logo-img" />
+        </div>
+      </div>
+      
+      <!-- Col 4: Lineage -->
+      <div class="grid-logos__cell grid-logos__cell--logo grid-logos__cell--tick">
+        <div class="grid-logo-card">
+          <img src="https://a.storyblok.com/f/337048/170x44/9386c9fae8/lineage.svg" alt="Lineage Logo" class="grid-logo-img" />
+        </div>
+      </div>
+      
+      <!-- Col 5: Prologis -->
+      <div class="grid-logos__cell grid-logos__cell--logo grid-logos__cell--tick">
+        <div class="grid-logo-card">
+          <img src="https://a.storyblok.com/f/337048/249x47/15a7349d4e/prologis.svg" alt="Prologis Logo" class="grid-logo-img" />
+        </div>
+      </div>
+      
+      <!-- Col 6: NFI -->
+      <div class="grid-logos__cell grid-logos__cell--logo grid-logos__cell--tick">
+        <div class="grid-logo-card">
+          <img src="https://a.storyblok.com/f/337048/161x62/44ea74f049/nfi.svg" alt="NFI Logo" class="grid-logo-img" />
+        </div>
+      </div>
+      
+      <!-- Col 7: Far-right empty spacer -->
+      <div class="grid-logos__cell grid-logos__cell--logo"></div>
+
+      <!-- Row 3: 7 Empty Grid Cells (Bottom Spacing) -->
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+      <div class="grid-logos__cell"></div>
+    </section>
+
+    <!-- ==============================
+        BUILT QUOTE
+    ============================== -->
+    <div class="built__quote-wrap">
+    
+    <!-- Top Curve Divider (Steep, Sharp Slope) -->
+    <div class="built__top-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path 
+          d="M 0 0 L 0 35 L 280 35 C 295 35, 305 55, 320 55 L 1120 55 C 1135 55, 1145 35, 1160 35 L 1440 35 L 1440 0 Z" 
+          fill="#ffffff"
+        />
+      </svg>
+    </div>
+
+    <img
+      src="https://a.storyblok.com/f/337048/5112x3410/74c4e40128/quote-image.jpg/m/5120x0/filters:format(jpeg):quality(85)"
+      alt="Yard operations at scale"
+      class="built__quote-img"
+    />
+    <div class="built__quote-overlay">
+      <blockquote class="built__quote">
+        <p>“We have not seen this kind of accuracy with computer-vision technology... this is a significant milestone in the race to modernize the yard.”</p>
+        <footer class="built__quote-attr">
+          <span class="built__quote-name">Karen Jones</span>
+          <span class="built__quote-title">Head of New Product</span>
+          <span class="built__quote-company">Ryder System, Inc.</span>
+        </footer>
+      </blockquote>
+    </div>
+
+    <!-- Bottom Curve Divider (Steep, Sharp Slope) -->
+    <div class="built__bottom-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path 
+          d="M 0 55 L 280 55 C 295 55, 305 35, 320 35 L 1120 35 C 1135 35, 1145 55, 1160 55 L 1440 55 L 1440 80 L 0 80 Z" 
+          fill="#ffffff"
+        />
+      </svg>
+    </div>
+
+    <!-- Bottom Curve Divider (Relocated inside this container to eliminate the black gap) -->
+    <div class="built__bottom-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path
+          d="M 0 55 L 240 55 C 290 55, 310 35, 360 35 L 1080 35 C 1130 35, 1150 55, 1200 55 L 1440 55 L 1440 80 L 0 80 Z"
+          fill="#ffffff"
+        />
+      </svg>
+    </div>
+    </div>
+
+<!-- ==============================
+    HOW IT WORKS
+============================== -->
+<section class="how" id="how">
+ <!-- Organic Background Contour Tracks -->
+ <div class="how__bg-tracks" aria-hidden="true">
+   <!-- Left Track -->
+   <svg class="how__track how__track--left" viewBox="0 0 300 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <path d="M-100 50 C 150 50, 180 250, -50 350 C -150 390, -150 500, 300 500" stroke="rgba(5, 29, 26, 0.05)" stroke-width="1.5" />
+   </svg>
+   <!-- Right Track -->
+   <svg class="how__track how__track--right" viewBox="0 0 300 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <path d="M400 150 C 120 150, 80 350, 250 450" stroke="rgba(5, 29, 26, 0.05)" stroke-width="1.5" />
+   </svg>
+ </div>
+
+ <div class="how__content">
+   <p class="how__eyebrow">How it Works</p>
+   <h2 class="how__headline">Revolutionary technology that transforms your yard from gate to dock</h2>
+   
+   <div class="how__action">
+     <a href="#contact" class="how__link">Take a closer look</a>
+   </div>
+ </div>
+</section>
+
+  <!-- ==============================
+  CONTACT FORM SECTION
+============================== -->
+<section class="contact" id="contact">
+<div class="contact__container">
+
+<!-- Centered Header -->
+<h2 class="contact__headline">Contact us and we will be in touch same day, your way</h2>
+
+<div class="contact__inner">
+ 
+ <!-- Left Column: Content & Logos -->
+ <div class="contact__left">
+   <p class="contact__intro">
+     Fill out the form, and we’ll be happy to discuss how Terminal can help you with your yard of the future:
+   </p>
+   
+   <ul class="contact__bullets">
+     <li>
+       <span class="contact__bullet-dot"></span>
+       30-minute demo
+     </li>
+     <li>
+       <span class="contact__bullet-dot"></span>
+       Needs discovery call
+     </li>
+     <li>
+       <span class="contact__bullet-dot"></span>
+       Yard ROI assessment
+     </li>
+   </ul>
+
+   <!-- Trust Logos Container -->
+   <div class="contact__trust">
+     <p class="contact__trust-title">Trusted by those in the know.</p>
+     <div class="contact__logos">
+       <img 
+         src="https://a.storyblok.com/f/337048/986x142/13519c12e0/contact-form-logos.jpg" 
+         alt="Ryder, Honda, Ocean Spray, DSV, NFI, Bimbo Logos" 
+         class="contact__logos-strip" 
+       />
+     </div>
+   </div>
+ </div>
+
+ <!-- Right Column: Form Card -->
+ <div class="contact__card">
+   <form class="contact__form" id="contactForm" novalidate>
+     <div class="form__row">
+       <div class="form__group">
+         <label class="form__label" for="fullName">Full Name *</label>
+         <input class="form__input" type="text" id="fullName" name="fullName" placeholder="John Doe" required />
+       </div>
+       <div class="form__group">
+         <label class="form__label" for="role">Role or position *</label>
+         <input class="form__input" type="text" id="role" name="role" placeholder="Project manager" required />
+       </div>
+     </div>
+     
+     <div class="form__row">
+       <div class="form__group">
+         <label class="form__label" for="phone">Phone number</label>
+         <input class="form__input" type="tel" id="phone" name="phone" placeholder="(323) 555-0147" />
+       </div>
+       <div class="form__group">
+         <label class="form__label" for="email">Email *</label>
+         <input class="form__input" type="email" id="email" name="email" placeholder="name@email.com" required />
+       </div>
+     </div>
+     
+     <div class="form__group form__group--full">
+       <label class="form__label" for="company">Company name *</label>
+       <input class="form__input" type="text" id="company" name="company" placeholder="Acme" required />
+     </div>
+     
+     <div class="form__group form__group--full">
+       <label class="form__label" for="helpType">How Can We Help? *</label>
+       <div class="form__select-wrap">
+         <select class="form__select" id="helpType" name="helpType" required>
+           <option value="" disabled selected>Select options</option>
+           <option value="demo">Schedule 30-min meeting</option>
+           <option value="yos-demo">Schedule YOS Demo</option>
+           <option value="roi">Arrange ROI consultation</option>
+           <option value="pov">2-Day Proof of Value</option>
+           <option value="other">Something else</option>
+         </select>
+         <svg class="form__select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+           <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+         </svg>
+       </div>
+     </div>
+     
+     <button type="submit" class="form__submit">Submit</button>
+   </form>
+ </div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ==============================
+GEOMETRIC CURVE TRANSITION DIVIDER
+============================== -->
+<div class="contact__divider" aria-hidden="true">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+<path 
+ d="M 0 15 L 240 15 C 290 15, 310 65, 360 65 L 1080 65 C 1130 65, 1150 15, 1200 15 L 1440 15 L 1440 80 L 0 80 Z" 
+ fill="#062424"
+/>
+</svg>
+</div>
+
+<!-- ==============================
+FOOTER CTA (With Fast, Thin Geometric Tracing Lines)
+============================== -->
+<section class="footer-cta" id="footer-cta">
+<!-- Thin Geometric Telemetry Tracks with Fast Traveling Stars -->
+<div class="footer__bg-lines" aria-hidden="true">
+<svg viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+   <!-- Sharp glow filter for the thin fast-moving stars -->
+   <filter id="shiny-star-glow" x="-20%" y="-20%" width="140%" height="140%">
+     <feGaussianBlur stdDeviation="1.5" result="blur" />
+     <feMerge>
+       <feMergeNode in="blur" />
+       <feMergeNode in="SourceGraphic" />
+     </feMerge>
+   </filter>
+ </defs>
+
+ <!-- LEFT GEOMETRIC TRACK -->
+ <!-- Ultra-thin static background track -->
+ <path 
+   d="M 144 0 L 144 100 C 144 120, 124 140, 104 140 L 60 140 C 40 140, 20 160, 20 180 L 20 280 C 20 300, 40 320, 60 320 L 104 320 C 124 320, 144 340, 144 360 L 144 400" 
+   stroke="rgba(255, 255, 255, 0.06)" 
+   stroke-width="0.8" 
+   vector-effect="non-scaling-stroke" 
+ />
+ <!-- Fast-moving white stars -->
+ <path 
+   class="cta__tracer cta__tracer--left" 
+   d="M 144 0 L 144 100 C 144 120, 124 140, 104 140 L 60 140 C 40 140, 20 160, 20 180 L 20 280 C 20 300, 40 320, 60 320 L 104 320 C 124 320, 144 340, 144 360 L 144 400" 
+   stroke="#ffffff" 
+   stroke-width="1.2" 
+   stroke-linecap="round" 
+   filter="url(#shiny-star-glow)" 
+   vector-effect="non-scaling-stroke" 
+ />
+
+ <!-- RIGHT GEOMETRIC TRACK -->
+ <!-- Ultra-thin static background track -->
+ <path 
+   d="M 1200 0 L 1200 150 C 1200 170, 1220 190, 1240 190 L 1360 190 C 1380 190, 1400 210, 1400 230 L 1400 400" 
+   stroke="rgba(255, 255, 255, 0.06)" 
+   stroke-width="0.8" 
+   vector-effect="non-scaling-stroke" 
+ />
+ <!-- Fast-moving white stars -->
+ <path 
+   class="cta__tracer cta__tracer--right" 
+   d="M 1200 0 L 1200 150 C 1200 170, 1220 190, 1240 190 L 1360 190 C 1380 190, 1400 210, 1400 230 L 1400 400" 
+   stroke="#ffffff" 
+   stroke-width="1.2" 
+   stroke-linecap="round" 
+   filter="url(#shiny-star-glow)" 
+   vector-effect="non-scaling-stroke" 
+ />
+</svg>
+</div>
+
+<div class="footer-cta__content">
+<h2 class="footer-cta__headline">The yard of the future starts today.</h2>
+<a href="#contact" class="footer-cta__btn">Take charge of your yard</a>
+</div>
+</section>
+
+<!-- ==============================
+FOOTER
+============================== -->
+<footer class="footer" id="footer">
+<div class="footer__inner">
+
+<!-- Left Column: Branding & Gartner -->
+<div class="footer__brand">
+ <div class="footer__brand-logo">
+   <svg viewBox="0 0 45 45" width="28" height="28" class="footer__logo-svg">
+     <path fill="#ABFF02" d="M8.654 0C7.8 0 6.982.34 6.378.939L.945 6.359A3.22 3.22 0 0 0 0 8.635v35.527c0 .46.378.838.84.838h31.59c.852 0 1.671-.34 2.276-.943l9.426-9.415c.604-.6.944-1.421.944-2.272V.838a.84.84 0 0 0-.84-.838H8.655Zm29.983 14.705c0 .755-.613 1.367-1.37 1.367h-16.37c-.73 0-1.39.6-1.369 1.329.013.318.143.612.349.834.02.02.038.042.063.063l7.028 7.021c.256.256.404.604.404.964v10.928c0 .755-.613 1.367-1.37 1.367H19.08a1.37 1.37 0 0 1-1.369-1.367V17.444c0-.755-.613-1.367-1.369-1.367H7.81a1.37 1.37 0 0 1-1.37-1.367V7.797c0-.755.614-1.367 1.37-1.367h9.333c.366 0 .714.143.97.403l7.016 7.004a1.3 1.3 0 0 0 .882.423c.748.043 1.36-.62 1.36-1.366V7.801c0-.754.614-1.366 1.37-1.366h8.531c.756 0 1.369.612 1.369 1.366v6.913z"></path>
+   </svg>
+   <span class="footer__logo-text">Terminal</span>
+ </div>
+ 
+ <div class="footer__gartner-box">
+   <h3 class="footer__gartner">Gartner<sup>®</sup></h3>
+   <p class="footer__gartner-sub">2025 Market Guide</p>
+   <p class="footer__gartner-sub">Yard Management</p>
+   <p class="footer__gartner-sub">Featured Vendor</p>
+ </div>
+</div>
+
+<!-- Column 2: Technology Links -->
+<div class="footer__col">
+ <h4 class="footer__col-title">Technology</h4>
+ <ul class="footer__col-links">
+   <li><a href="#">Homepage</a></li>
+   <li><a href="#">Yard Operating System</a></li>
+   <li><a href="#">The Agentic AI Yard</a></li>
+   <li><a href="#">Yard Efficiency Calculator</a></li>
+ </ul>
+</div>
+
+<!-- Column 3: Company Links -->
+<div class="footer__col">
+ <h4 class="footer__col-title">Company</h4>
+ <ul class="footer__col-links">
+   <li><a href="#">About</a></li>
+   <li><a href="#">Resources</a></li>
+   <li><a href="#">Contact</a></li>
+ </ul>
+</div>
+
+<!-- Column 4: Reach Us -->
+<div class="footer__col footer__col--reach">
+ <h4 class="footer__col-title">Reach Us</h4>
+ <p class="footer__reach-tagline">Ready for your yard of the future?</p>
+ <p class="footer__phone">+1 (737) 279-5032</p>
+ <p class="footer__reach-sub">Give us a call today.</p>
+ 
+ <div class="footer__socials">
+   <!-- LinkedIn -->
+   <a href="#" class="footer__social" aria-label="LinkedIn">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+       <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+     </svg>
+   </a>
+   <!-- X -->
+   <a href="#" class="footer__social" aria-label="X">
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L2.012 2.25h6.964l4.259 5.627 5.009-5.627zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+     </svg>
+   </a>
+   <!-- YouTube -->
+   <a href="#" class="footer__social" aria-label="YouTube">
+     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+       <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+     </svg>
+   </a>
+ </div>
+</div>
+</div>
+
+<!-- Bottom Details -->
+<div class="footer__bottom">
+<div class="footer__bottom-left">
+ <p>Copyright Terminal Industries © 2025 All Rights Reserved</p>
+ <a href="#" class="footer__tech-index">Technical Index</a>
+</div>
+<div class="footer__bottom-right">
+ <span>Made by <span class="footer__rejouice">rejouice</span></span>
+</div>
+</div>
+</footer>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>
